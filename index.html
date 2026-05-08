@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Deposit — iExotic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:       #0b0b0b;
+  --right-bg:    #0d1410;
+  --green:       #2ea44e;
+  --green-hover: #279444;
+  --green-label: #4abe6b;
+  --green-roman: #3a6e48;
+  --green-dim:   #264a32;
+  --white:       #f0ece3;
+  --muted:       #7a7a78;
+  --border:      #1c271e;
+  --row-border:  #1e1e1e;
+  --info-bg:     #0e1c12;
+  --badge-bg:    #161616;
+  --badge-border:#272727;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* ─── DESKTOP LAYOUT ───────────────────────────────── */
+.desktop-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* LEFT PANEL */
+.panel-left {
+  background: var(--black);
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-right: 1px solid #131613;
+}
+
+.logo-badge {
+  position: absolute;
+  top: 3.25rem;
+  left: 4rem;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 7px;
+  padding: 0.45rem 0.8rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-badge img {
+  height: 21px;
+  width: auto;
+  display: block;
+}
+
+.left-content {
+  padding-top: 2rem;
+}
+
+.amount-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 7.5rem;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.1rem;
+}
+
+.amount-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green-label);
+  margin-bottom: 2.75rem;
+}
+
+.left-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 400px;
+}
+
+.left-desc strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+/* RIGHT PANEL */
+.panel-right {
+  background: var(--right-bg);
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.how-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green-label);
+  margin-bottom: 2.5rem;
+}
+
+.steps {
+  list-style: none;
+  margin-bottom: 3.25rem;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--green-roman);
+  min-width: 1.5rem;
+  padding-top: 0.05rem;
+  letter-spacing: 0.04em;
+}
+
+.step-text {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.step-text strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 1.1rem 1.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  margin-bottom: 1.5rem;
+  transition: background 0.18s;
+}
+
+.cta-btn:hover  { background: var(--green-hover); }
+.cta-btn:active { transform: scale(0.995); }
+
+.cta-arrow {
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+.security-line {
+  text-align: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3c5c48;
+  margin-bottom: 0.85rem;
+}
+
+.security-line span { color: #2a3e30; }
+
+.tc-line {
+  text-align: center;
+  font-size: 0.72rem;
+  color: #4a4a48;
+}
+
+.tc-line a {
+  color: var(--green-label);
+  text-decoration: none;
+}
+
+.tc-line a:hover { text-decoration: underline; }
+
+/* ─── MOBILE LAYOUT ─────────────────────────────────── */
+.mobile-layout { display: none; }
+
+@media (max-width: 820px) {
+  .desktop-layout { display: none; }
+  .mobile-layout  { display: block; min-height: 100vh; background: var(--black); }
+
+  .mob-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.35rem;
+    border-bottom: 1px solid #181818;
+  }
+
+  .mob-logo { height: 19px; width: auto; display: block; }
+
+  .mob-secure {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-label);
+    font-weight: 500;
+  }
+
+  .mob-secure-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-label);
+    flex-shrink: 0;
+  }
+
+  .mob-body {
+    padding: 2.25rem 1.5rem 3rem;
+  }
+
+  .mob-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green-label);
+    margin-bottom: 1.1rem;
+  }
+
+  .mob-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+  }
+
+  .mob-amount-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green-label);
+    margin-bottom: 2rem;
+  }
+
+  .mob-info {
+    background: var(--info-bg);
+    border: 1px solid #1a2e1e;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.885rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .mob-info strong { color: var(--white); font-weight: 500; }
+
+  .mob-rows {
+    margin-bottom: 2.25rem;
+  }
+
+  .mob-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--row-border);
+    font-size: 0.875rem;
+  }
+
+  .mob-row:first-child { border-top: 1px solid var(--row-border); }
+
+  .mob-row-label { color: var(--muted); }
+  .mob-row-value { color: var(--white); }
+
+  .mob-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 1.05rem 1.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    margin-bottom: 1.35rem;
+    transition: background 0.18s;
+  }
+
+  .mob-cta:hover  { background: var(--green-hover); }
+  .mob-cta:active { transform: scale(0.995); }
+
+  .mob-footer {
+    text-align: center;
+  }
+
+  .mob-secured {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #3c5c48;
+    margin-bottom: 0.75rem;
+  }
+
+  .mob-tc {
+    font-size: 0.72rem;
+    color: #4a4a48;
+  }
+
+  .mob-tc a {
+    color: var(--green-label);
+    text-decoration: none;
+  }
+
+  .mob-tc a:hover { text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── DESKTOP ──────────────────────────────────────── -->
+<div class="desktop-layout">
+
+  <div class="panel-left">
+    <div class="logo-badge">
+      <img src="./logo.svg" alt="iExotic">
+    </div>
+
+    <div class="left-content">
+      <div class="amount-num" data-amount>$1,000</div>
+      <p class="amount-sub">Refundable Authorization Hold</p>
+      <p class="left-desc">
+        <strong>No charge is made today.</strong> This authorization places a
+        temporary hold on your card which is released in full upon vehicle
+        return and inspection.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <p class="how-label">How it works</p>
+
+    <ul class="steps">
+      <li class="step">
+        <span class="step-num">I</span>
+        <span class="step-text">A <strong>hold, not a charge,</strong> is placed on your card</span>
+      </li>
+      <li class="step">
+        <span class="step-num">II</span>
+        <span class="step-text">Hold remains active while your rental is in progress</span>
+      </li>
+      <li class="step">
+        <span class="step-num">III</span>
+        <span class="step-text"><strong>Released in full</strong> after a clean return and inspection</span>
+      </li>
+    </ul>
+
+    <form action="/api/create-checkout" method="POST">
+      <button type="submit" class="cta-btn">
+        Authorize Deposit
+        <span class="cta-arrow">→</span>
+      </button>
+    </form>
+
+    <p class="security-line">Secured by Stripe <span>|</span> 256-Bit SSL</p>
+    <p class="tc-line">By authorizing you agree to our <a href="#">Terms and Conditions</a></p>
+  </div>
+
+</div>
+
+<!-- ─── MOBILE ───────────────────────────────────────── -->
+<div class="mobile-layout">
+
+  <header class="mob-header">
+    <img src="./logo.svg" alt="iExotic" class="mob-logo">
+    <span class="mob-secure">
+      <span class="mob-secure-dot"></span>
+      Secure
+    </span>
+  </header>
+
+  <div class="mob-body">
+    <p class="mob-eyebrow">Security Deposit</p>
+    <h1 class="mob-amount" data-amount>$1,000</h1>
+    <p class="mob-amount-sub">Refundable Authorization Hold</p>
+
+    <div class="mob-info">
+      <strong>No charge is made today.</strong> A temporary hold is placed
+      and released in full upon vehicle return and inspection.
+    </div>
+
+    <div class="mob-rows">
+      <div class="mob-row">
+        <span class="mob-row-label">Amount</span>
+        <span class="mob-row-value" data-amount-full>$1,000.00</span>
+      </div>
+      <div class="mob-row">
+        <span class="mob-row-label">Type</span>
+        <span class="mob-row-value">Hold, not a charge</span>
+      </div>
+      <div class="mob-row">
+        <span class="mob-row-label">Released</span>
+        <span class="mob-row-value">After return and inspection</span>
+      </div>
+    </div>
+
+    <form action="/api/create-checkout" method="POST">
+      <button type="submit" class="mob-cta">
+        Authorize Deposit
+        <span>→</span>
+      </button>
+    </form>
+
+    <div class="mob-footer">
+      <p class="mob-secured">🔒 Secured by Stripe</p>
+      <p class="mob-tc">By authorizing you agree to our <a href="#">Terms and Conditions</a></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(async () => {
+  try {
+    const res = await fetch('/api/get-amount');
+    if (!res.ok) return;
+    const { display, displayFull } = await res.json();
+    document.querySelectorAll('[data-amount]').forEach(el => { el.textContent = display; });
+    document.querySelectorAll('[data-amount-full]').forEach(el => { el.textContent = displayFull; });
+  } catch {
+    // fallback strings already rendered in DOM
+  }
+})();
+</script>
+</body>
+</html>

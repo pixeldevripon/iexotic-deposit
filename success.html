@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit Authorized — iExotic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0b0b0b;
+  color: #f0ece3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.logo-wrap {
+  margin-bottom: 4rem;
+}
+
+.logo-wrap img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.check-wrap {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 3rem;
+}
+
+.check-wrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 400;
+  color: #f0ece3;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.desc {
+  font-size: 0.875rem;
+  color: #777;
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 2.75rem;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  border: 1px solid #264032;
+  color: #4abe6b;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  margin-bottom: 3rem;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.footer-note {
+  font-size: 0.72rem;
+  color: #3a4e40;
+  letter-spacing: 0.02em;
+}
+</style>
+</head>
+<body>
+
+  <div class="logo-wrap">
+    <img src="./logo.svg" alt="iExotic">
+  </div>
+
+  <div class="check-wrap">
+    <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="48" cy="48" r="46" stroke="#243028" stroke-width="1"/>
+      <!-- Inner ring -->
+      <circle cx="48" cy="48" r="37" stroke="#1a2620" stroke-width="1.5"/>
+      <!-- Checkmark -->
+      <path d="M32 49 L43 60 L66 35" stroke="#4abe6b" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <h1 class="heading">Deposit<br>Authorized</h1>
+
+  <p class="desc">
+    A hold has been placed on your card. You have not been charged.
+    The full amount is released once your vehicle is returned and inspected.
+  </p>
+
+  <div class="status-tag">Hold Active · No Charge Made</div>
+
+  <p class="footer-note">Your card data is never stored by iExotic.</p>
+
+</body>
+</html>
